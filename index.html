@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="enterprise">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Kitchen | We Cook Software</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@400;700&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- Theme Selector -->
+  <a href="#hero" class="home-icon" title="Back to Home">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <polyline points="9 22 9 12 15 12 15 22" />
+    </svg>
+  </a>
+  <div class="theme-selector">
+    <div class="theme-switcher glass">
+      <button class="theme-btn active" data-set-theme="enterprise">Enterprise</button>
+      <button class="theme-btn" data-set-theme="startup">Startups</button>
+      <button class="theme-btn" data-set-theme="creative">Creative</button>
+    </div>
+  </div>
+
+  <main>
+    <section id="hero" class="full-screen">
+      <div class="content hero-stacked">
+        <!-- Dynamic Anchor (Top) -->
+        <p class="hero-kicker" id="hero-kicker">
+          Product Kitchen helps businesses and individuals design, build, and evolve reliable digital products.
+        </p>
+
+        <!-- Dynamic Hook (Middle) -->
+        <h1 class="hero-headline" id="hero-title">
+          Scalable Cloud Infrastructure & Modernization.
+        </h1>
+
+        <!-- Dynamic Subtext/Description (Bottom) -->
+        <p class="hero-subtext" id="hero-desc" style="display:none;"></p>
+
+        <!-- Static Button -->
+        <div class="hero-btns">
+          <a href="#services" class="cta-btn hero-btn" id="hero-btn-primary">View Services</a>
+          <a href="#contact" class="cta-btn hero-btn secondary" id="hero-btn-secondary" style="display:none">Schedule a
+            Consultation</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="full-screen">
+      <div class="content">
+        <h2 id="about-title">The Kitchen</h2>
+        <p id="about-desc">Where the magic happens. A team of master chefs in code.</p>
+        <!-- Dynamic How We Work / Process -->
+        <div id="about-extra" class="dynamic-section"></div>
+      </div>
+    </section>
+
+    <section id="services" class="full-screen">
+      <div class="content">
+        <h2 id="services-title">Menu</h2>
+        <p id="services-subtitle">Refresh your business with our signature services.</p>
+        <div class="grid" id="services-grid">
+          <!-- Dynamic Content -->
+        </div>
+      </div>
+    </section>
+
+    <!-- New Dynamic Sections Container -->
+    <div id="dynamic-container">
+      <section id="industries" class="full-screen dynamic-section" style="display:none;">
+        <div class="content">
+          <h2 id="industries-title">Industry Experience</h2>
+          <div class="grid" id="industries-grid"></div>
+        </div>
+      </section>
+
+      <section id="tech-stack" class="full-screen dynamic-section" style="display:none;">
+        <div class="content">
+          <h2 id="tech-title">Technical Capabilities</h2>
+          <div id="tech-content" class="text-block"></div>
+        </div>
+      </section>
+
+      <section id="trust" class="full-screen dynamic-section" style="display:none;">
+        <div class="content">
+          <h2 id="trust-title">Trust & Security</h2>
+          <div class="grid" id="trust-grid"></div>
+        </div>
+      </section>
+
+      <section id="faq" class="full-screen dynamic-section" style="display:none;">
+        <div class="content">
+          <h2 id="faq-title">FAQ</h2>
+          <div id="faq-list" class="faq-grid"></div>
+        </div>
+      </section>
+
+      <!-- Dynamic Showcase (Partners / Apps) -->
+      <section id="showcase" class="full-screen dynamic-section" style="display:none;">
+        <div class="content">
+          <h2 id="showcase-title">Showcase</h2>
+          <p id="showcase-subtitle"></p>
+          <div id="showcase-grid" class="showcase-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <section id="portfolio" class="full-screen">
+      <div class="content">
+        <h2 id="portfolio-title">Portfolio</h2>
+        <p id="portfolio-subtitle">A collection of our finest recipes and delivered projects.</p>
+        <div class="grid" id="portfolio-grid">
+          <!-- Dynamic Content -->
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="full-screen">
+      <div class="content">
+        <h2 id="contact-title">Contact</h2>
+        <p id="contact-desc">Ready to start your project?</p>
+        <button class="cta-btn" id="contact-btn">Book a Consultation</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="floating-nav pill glass">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Menu</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>

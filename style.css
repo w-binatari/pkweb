@@ -1,0 +1,433 @@
+:root {
+  /* Default Theme: Enterprise (Clean, Trustworthy) */
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --primary-color: #0d6efd;
+  --accent-color: #6c757d;
+  --nav-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --font-heading: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --radius: 8px;
+}
+
+[data-theme="startup"] {
+  --bg-color: #ffffff;
+  --text-color: #1a1a1a;
+  --primary-color: #6366f1;
+  /* Indigo */
+  --accent-color: #f59e0b;
+  /* Amber */
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(99, 102, 241, 0.2);
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --radius: 0px;
+  /* Sharp */
+}
+
+[data-theme="creative"] {
+  --bg-color: #fff0f3;
+  --text-color: #590d22;
+  --primary-color: #ff4d6d;
+  --accent-color: #ffb3c1;
+  --nav-bg: rgba(255, 240, 243, 0.6);
+  --glass-border: rgba(255, 77, 109, 0.4);
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --radius: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-body);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+.full-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.content {
+  max-width: 800px;
+  text-align: center;
+}
+
+/* Floating Nav */
+.floating-nav {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  /* Pill */
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: var(--nav-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  transition: all 0.3s ease;
+}
+
+.floating-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.floating-nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 600;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+.floating-nav a:hover,
+.floating-nav a.active {
+  opacity: 1;
+  color: var(--primary-color);
+}
+
+/* Theme Selector */
+.theme-selector {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  z-index: 100;
+}
+
+.theme-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+  opacity: 0.9;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.theme-btn.active {
+  opacity: 1;
+  background: var(--primary-color);
+  color: #000;
+  /* Ensure readable text on active primary color */
+}
+
+/* Ensure 'active' class is handled in JS (currently it might rely on specific logic) */
+
+.dot {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--text-color);
+}
+
+.dot.enterprise {
+  background-color: #f8f9fa;
+  border-color: #212529;
+}
+
+.dot.startup {
+  background-color: #6366f1;
+  border-color: #1a1a1a;
+}
+
+.dot.creative {
+  background-color: #ff4d6d;
+  border-color: #590d22;
+}
+
+/* Grid for Services */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.card {
+  padding: 2rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Home Icon */
+.home-icon {
+  position: fixed;
+  top: 2rem;
+  left: 2rem;
+  z-index: 1000;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--nav-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  color: var(--text-color);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.home-icon:hover {
+  transform: scale(1.1);
+  color: var(--primary-color);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Stacked Typographic Hero Layout */
+.hero-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero-kicker {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  font-weight: 600;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.hero-headline {
+  font-size: 3.5rem;
+  /* Large Hook */
+  line-height: 1.1;
+  font-weight: 800;
+  margin: 1rem 0;
+}
+
+
+
+.hero-btn {
+  align-self: center;
+  margin-top: 2rem;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 1rem 2.5rem;
+  border-radius: 999px;
+  /* Fallback/Base */
+}
+
+/* Specific theme tweaks for headline */
+[data-theme="enterprise"] .hero-headline {
+  font-size: 4rem;
+}
+
+[data-theme="startup"] .hero-headline {
+  font-size: 5rem;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+}
+
+[data-theme="creative"] .hero-headline {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 4.5rem;
+}
+
+/* Secondary Hero Button */
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.hero-btn.secondary {
+  background: transparent;
+  border: 2px solid var(--text-color);
+  color: var(--text-color);
+}
+
+.hero-btn.secondary:hover {
+  background: var(--text-color);
+  color: var(--bg-color);
+}
+
+/* Process Grid (How We Work) */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+  text-align: left;
+}
+
+.process-step h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary-color);
+}
+
+.process-step p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Tech Stack */
+.text-block {
+  text-align: left;
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.text-block p {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* FAQ Grid */
+.faq-grid {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3rem;
+  text-align: left;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.faq-item {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+}
+
+.faq-item h4 {
+  margin-bottom: 0.5rem;
+  color: var(--primary-color);
+}
+
+.faq-item p {
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+
+/* Showcase Grid (Partners / Apps) */
+.showcase-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 3rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Enterprise Partners Styles */
+.partner-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  opacity: 0.6;
+  padding: 1rem 2rem;
+  border: 1px dashed var(--glass-border);
+  border-radius: var(--radius);
+  transition: opacity 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-logo:hover {
+  opacity: 1;
+  border-style: solid;
+}
+
+/* Startup Apps Styles */
+.app-card {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+  width: 250px;
+  transition: transform 0.3s;
+}
+
+.app-card:hover {
+  transform: translateY(-5px);
+}
+
+.app-icon {
+  width: 50px;
+  height: 50px;
+  background: var(--primary-color);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+.app-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.app-card p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Hero Description/Subtext */
+.hero-subtext {
+  font-size: 1.2rem;
+  opacity: 0.8;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
